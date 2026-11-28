@@ -7,13 +7,12 @@ import { useAuth } from '../context/AuthContext';
 import '../styles/Header.css';
 
 const Header = () => {
-  const { role } = useAuth(); // 'seeker' or 'recruiter', derived server-side from the verified token
+  const { role } = useAuth();
   const navigate = useNavigate();
   const [darkMode, setDarkMode] = useState(
     localStorage.getItem('theme') === 'dark'
   );
 
-  // Theme preference is not sensitive, so localStorage is still fine here.
   useEffect(() => {
     if (darkMode) {
       document.body.classList.add('dark-mode');
@@ -25,7 +24,7 @@ const Header = () => {
   }, [darkMode]);
 
   const handleLogout = async () => {
-    await signOut(auth); // clears the Firebase session; AuthContext picks this up automatically
+    await signOut(auth); 
     navigate('/login');
   };
 
