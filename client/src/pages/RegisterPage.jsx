@@ -43,33 +43,7 @@ const RegisterPage = () => {
       }
     };
 
-  // const handleRegister = async (e) => {
-  //   e.preventDefault();
-  //   setError('');
 
-  //   try {
-  //     // Creates the Firebase account and signs the user in, which makes
-  //     // auth.currentUser available for the axios interceptor to grab an
-  //     // ID token from on the very next request below.
-  //     await createUserWithEmailAndPassword(auth, email, password);
-
-  //     // uid/email are taken server-side from the verified token — we only
-  //     // send the non-sensitive profile fields the user is choosing.
-  //     await api.post('/users/register', {
-  //       role,
-  //       name,
-  //       resumeUrl: '',
-  //       company: '',
-  //       position: '',
-  //     });
-
-  //     alert('Registration successful!');
-  //     window.location.href = '/login';
-  //   } catch (err) {
-  //     console.error(err);
-  //     setError(err.message);
-  //   }
-  // };
 
   return (
     <><Header></Header>
