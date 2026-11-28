@@ -6,9 +6,6 @@ import { verifyFirebaseToken } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
-// ✅ Register User
-// uid/email now come from the verified Firebase token, never from the request body.
-// This guarantees a user can only ever create a profile for their own account.
 router.post('/register', verifyFirebaseToken, async (req, res) => {
   const uid = req.uid;
   const email = req.email;
@@ -62,9 +59,6 @@ router.post('/register', verifyFirebaseToken, async (req, res) => {
   }
 });
 
-// ✅ Login User — identity comes from the verified Firebase ID token,
-// not from a uid the client hands us. The client only needs to prove
-// (via the token) who it is; the server looks up the matching profile.
 router.post('/login', verifyFirebaseToken, async (req, res) => {
   const uid = req.uid;
 
@@ -86,8 +80,6 @@ router.post('/login', verifyFirebaseToken, async (req, res) => {
   }
 });
 
-// ✅ Convenience endpoint the client can call any time to find out
-// "who am I / what's my role" from just the token, no localStorage needed.
 router.get('/me', verifyFirebaseToken, async (req, res) => {
   const uid = req.uid;
   try {
