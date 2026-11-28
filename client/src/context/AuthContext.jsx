@@ -5,8 +5,8 @@ import { auth } from '../firebase/firebase';
 import api from '../api/axios';
 
 const AuthContext = createContext({
-  currentUser: null,   // the Firebase user object (has .uid, .email, etc.)
-  role: null,           // 'seeker' | 'recruiter' | null
+  currentUser: null,   
+  role: null,         
   loading: true,
   refreshRole: async () => {},
 });
@@ -25,22 +25,10 @@ export const AuthProvider = ({ children }) => {
       const res = await api.get('/users/me');
       setRole(res.data.role);
     } catch (err) {
-      // Not registered in our DB yet (e.g. mid-registration) — that's fine
+      
       setRole(null);
     }
   };
-
-  // useEffect(() => {
-    // onAuthStateChanged is the source of truth for "who is logged in" —
-    // it fires on load, on login, on logout, and on token refresh, and
-    // Firebase persists the session itself (no localStorage needed).
-  //   const unsubscribe = onAuthStateChanged(auth, async (user) => {
-  //     setCurrentUser(user);
-  //     await refreshRole(user);
-  //     setLoading(false);
-  //   });
-  //   return unsubscribe;
-  // }, []); earlier
 
   useEffect(() => {
   const unsubscribe = onAuthStateChanged(auth, async (user) => {
