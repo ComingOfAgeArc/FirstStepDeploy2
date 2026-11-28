@@ -29,9 +29,7 @@ const MainProvider = () => {
     fetchData();
   }, []);
 
-  // Resume scoring happens in the background after a seeker applies, so it
-  // may still be running when a recruiter is already looking at this page.
-  // Poll periodically so scores/status show up without a manual reload.
+  // Resume scoring happens in the background after a seeker applies
   useEffect(() => {
     if (!profile?._id) return;
     const interval = setInterval(() => {
@@ -49,9 +47,7 @@ const MainProvider = () => {
       const applicantsByJobData = {};
       await Promise.all(
         jobsData.map(async (job) => {
-          // Protected route — only works because the axios interceptor
-          // attaches this recruiter's own ID token; the server checks
-          // ownership of each job before returning its applicants.
+         
           const applicantsRes = await api.get(`/jobs/applicants/${job._id}`);
           applicantsByJobData[job._id] = applicantsRes.data.applications || [];
         }),
