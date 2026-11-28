@@ -27,7 +27,6 @@ const ApplyJob = () => {
     fetchJob();
   }, [jobId]);
 
-  // ✅ Handle file input with validation
   const handleFileChange = (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -53,14 +52,10 @@ const ApplyJob = () => {
 
   const formData = new FormData();
   formData.append('jobId', job._id);
-  // formData.append('coverLetter', coverLetter);
-  // formData.append('applicantMessage', applicantMessage);
   formData.append('resume', resumeFile);
 
   try {
-    // 1️⃣ Submit application (store resume & details). seekerId is
-    // derived server-side from the verified ID token — never sent by
-    // the client — so no one can submit an application as someone else.
+
     const res = await api.post(
       '/applications/apply',
       formData,
@@ -72,12 +67,7 @@ setMessage("Application submitted successfully!");
 
 setTimeout(() => navigate("/main-seeker"), 1000);
 
-    // const applicationId = res.data.application._id;
-
-    // // 2️⃣ Call Gemini scoring route
-    // const scoreRes = await api.post(`/score-resume/${applicationId}`);
-
-    // setMessage(`Application submitted! Score: ${scoreRes.data.score}`);
+   
     setTimeout(() => navigate('/main-seeker'), 2000);
   } catch (err) {
     console.error('Error submitting application or calculating score:', err);
@@ -107,11 +97,7 @@ setTimeout(() => navigate("/main-seeker"), 1000);
         </div>
 
         <div className="application-form">
-          {/* <label>Cover Letter:</label>
-          <textarea
-            value={coverLetter}
-            onChange={(e) => setCoverLetter(e.target.value)}
-          /> */}
+      
 
           <label>Resume (PDF only):</label>
           <input
@@ -132,11 +118,6 @@ setTimeout(() => navigate("/main-seeker"), 1000);
             </p>
           )}
 
-          {/* <label>Message to Recruiter:</label>
-          <textarea
-            value={applicantMessage}
-            onChange={(e) => setApplicantMessage(e.target.value)}
-          /> */}
 
           <button onClick={handleSubmit} disabled={!resumeFile}>
             Submit Application
