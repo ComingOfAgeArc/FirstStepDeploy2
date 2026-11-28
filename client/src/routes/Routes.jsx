@@ -19,10 +19,7 @@ const AppRoutes = () => {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
 
-        {/* Everything below requires a signed-in Firebase user.
-            recruiterId / uid are no longer read from localStorage or
-            passed through route state — each page pulls the verified
-            uid from AuthContext / the ID token itself. */}
+
         <Route path="/profile-setup" element={<ProtectedRoute><ProfileSetup /></ProtectedRoute>} />
         <Route path="/main-seeker" element={<ProtectedRoute><MainSeeker /></ProtectedRoute>} />
         <Route path="/main-provider" element={<ProtectedRoute><MainProvider /></ProtectedRoute>} />
