@@ -6,16 +6,11 @@ import { verifyFirebaseToken } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
-// ✅ Update MY profile. No :uid in the URL — the identity comes from the
-// verified token, so a seeker can never update another seeker's profile
-// just by changing an id in the request.
 router.put('/update', verifyFirebaseToken, async (req, res) => {
   const uid = req.uid;
   const updateData = req.body;
-
-  // Never allow the client to change which account a document belongs to
   delete updateData.uid;
-  delete updateData.email; // email is controlled by Firebase auth, not free text
+  delete updateData.email; 
 
   try {
     const updated = await JobSeeker.findOneAndUpdate(
@@ -31,7 +26,7 @@ router.put('/update', verifyFirebaseToken, async (req, res) => {
   }
 });
 
-// ✅ Get MY dashboard info (profile + applications)
+// Get MY dashboard info (profile + applications)
 router.get('/profile', verifyFirebaseToken, async (req, res) => {
   const uid = req.uid;
   try {
