@@ -31,8 +31,6 @@ export default function AddJobForm({ onJobAdded }) {
       skillsRequired: formData.skillsRequired
         ? formData.skillsRequired.split(',').map((skill) => skill.trim())
         : [],
-      // No createdBy here — the server looks up the recruiter from the
-      // verified ID token, so a recruiter can only ever post jobs as themself.
     };
 
     try {
