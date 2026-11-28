@@ -11,8 +11,7 @@ const applicationSchema = new mongoose.Schema({
 
   score: { type: Number, default: 0 },
 
-  // Tracks the async Gemini scoring job so the UI can tell "not scored yet"
-  // and "scoring failed" apart from a genuine score of 0.
+
   scoringStatus: {
     type: String,
     enum: ['pending', 'completed', 'failed'],
