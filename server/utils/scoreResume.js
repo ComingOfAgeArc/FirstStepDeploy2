@@ -123,9 +123,7 @@ export async function scoreResume(applicationId, uid = null) {
   const GEMINI_URL =
     "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
 
-  // Ask Gemini to respond with real JSON instead of relying on the prompt
-  // text alone — this is what actually stops it from wrapping the answer
-  // in prose/markdown that used to make JSON.parse blow up.
+
   const requestBody = {
     contents: [
       {
@@ -149,8 +147,6 @@ export async function scoreResume(applicationId, uid = null) {
 
     let cleaned = raw.replace(/```json/gi, "").replace(/```/g, "").trim();
 
-    // Extra safety net: if Gemini still adds any stray text around the
-    // JSON, pull out just the {...} block before parsing.
     if (!cleaned.startsWith("{")) {
       const match = cleaned.match(/\{[\s\S]*\}/);
       if (match) cleaned = match[0];
