@@ -25,7 +25,7 @@ const upload = multer({
 // Update stage — only the recruiter who owns the job may change it.
 router.put("/update/:appId", verifyFirebaseToken, async (req, res) => {
   const { appId } = req.params;
-  const updateFields = req.body; // e.g., { stage: "Shortlisted" }
+  const updateFields = req.body; 
 
   try {
     const recruiter = await Recruiter.findOne({ uid: req.uid });
@@ -58,8 +58,6 @@ router.put("/update/:appId", verifyFirebaseToken, async (req, res) => {
   }
 });
 
-// POST /api/applications/apply — the applicant is always the verified
-// signed-in user, never a seekerId the client hands us in the form data.
 router.post(
   "/apply",
   verifyFirebaseToken,
@@ -136,10 +134,7 @@ router.post(
           console.log("Background scoring completed:", newApp._id);
         } catch (err) {
           console.error("Background scoring failed:", err.message);
-
-          // Previously the score was just left at its default of 0 with no
-          // way to tell "not scored yet" apart from "scoring broke" — record
-          // the failure so the recruiter dashboard can show it clearly.
+          
           try {
             await Application.findByIdAndUpdate(newApp._id, {
               scoringStatus: "failed",
