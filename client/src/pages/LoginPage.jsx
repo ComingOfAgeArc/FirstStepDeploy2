@@ -35,8 +35,6 @@ const LoginPage = () => {
   const handleEmailLogin = async (e) => {
     e.preventDefault();
     try {
-      // signInWithEmailAndPassword sets auth.currentUser, which the axios
-      // interceptor then uses to attach a fresh ID token automatically.
       await signInWithEmailAndPassword(auth, email, password);
 
       const response = await api.post('/users/login');
