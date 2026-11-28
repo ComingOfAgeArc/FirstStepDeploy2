@@ -163,8 +163,7 @@ export async function scoreResume(applicationId, uid = null) {
   try {
     result = await callGemini();
   } catch (err) {
-    // One retry — Gemini occasionally returns malformed/truncated JSON on
-    // the first try, and a second call usually succeeds.
+  
     try {
       result = await callGemini();
     } catch (retryErr) {
